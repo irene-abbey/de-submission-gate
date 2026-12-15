@@ -93,6 +93,20 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check the checker files are in place
+        run: |
+          missing=0
+          for f in scripts/lint_repo.py scripts/write_summary.py; do
+            if [ ! -f "$f" ]; then
+              echo "::error title=Checker file missing::$f is not at the top level of this repository. Move it there (see README), then run again."
+              missing=1
+            fi
+          done
+          if [ "$missing" = 1 ]; then
+            printf '# Check not started\n\nscripts/lint_repo.py or scripts/write_summary.py is missing from the top level of the de-submission-gate repository. Python reports this as exit code 2.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:

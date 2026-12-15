@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>DE submission gate</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>DE submission gate</h1>
+    <p>Checks a public lab repository for the problems the sloppiness review deducts points for. The rules run in your browser; nothing is sent anywhere except requests to GitHub.</p>
+  </header>
+
+  <main>
+    <form id="check-form" class="card" autocomplete="off" novalidate>
+      <label for="repo">Repository link</label>
+      <input id="repo" type="text" inputmode="url" spellcheck="false" placeholder="https://github.com/owner/repo" required>
+
+      <label for="lab">Lab</label>
+      <select id="lab" required>
+        <option value="" selected disabled>Choose a lab</option>
+        <option value="de02">de02</option>
+        <option value="de03">de03</option>
+        <option value="de04">de04</option>
+        <option value="de05">de05</option>
+      </select>
+
+      <label for="branch">Branch <span class="hint">(optional: leave empty for the default branch)</span></label>
+      <input id="branch" type="text" spellcheck="false" placeholder="default branch">
+
+      <details class="token">
+        <summary>GitHub token (only if the request limit is reached)</summary>
+        <label for="token">Token</label>
+        <input id="token" type="password" spellcheck="false" autocomplete="off" placeholder="github_pat_...">
+        <p class="hint">Kept in this tab's memory only: never saved, never put in the address bar, never logged. A fine-grained token with no extra permissions is enough for public repositories.</p>
+      </details>
+
+      <button id="run" type="submit">Run check</button>
+      <p id="rate" class="rate" aria-live="polite"></p>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <div id="actions" class="actions" hidden>
+      <button id="copy" type="button">Copy report</button>
+      <button id="download" type="button">Download report</button>
+    </div>
+
+    <div id="report"></div>
+  </main>
+
+  <footer>
+    <p id="versions"></p>
+    <p>The rules are scripts/lint_repo.py from the de-submission-gate repository, run unchanged. A clean report means the mechanical problems are gone; the judgement checklist in SKILL.md still applies.</p>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

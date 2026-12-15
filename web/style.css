@@ -1,0 +1,71 @@
+[hidden] { display: none !important; }
+
+:root {
+  --ink: #1f2328;
+  --muted: #59636e;
+  --line: #d1d9e0;
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #0969da;
+  --pass: #1a7f37;
+  --fail: #cf222e;
+  --warn: #9a6700;
+  --skip: #59636e;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+body { margin: 0; line-height: 1.5; }
+header, main, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+header p, footer p { color: var(--muted); margin: 0 0 12px; }
+footer { padding-bottom: 40px; font-size: 0.85rem; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 16px 0; display: grid; gap: 6px; }
+label { font-weight: 600; margin-top: 8px; }
+.hint { font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+input, select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+button { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 6px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+button[type="submit"] { margin-top: 14px; background: var(--pass); border-color: var(--pass); color: #fff; justify-self: start; }
+button:disabled { opacity: 0.6; cursor: progress; }
+details.token { margin-top: 8px; }
+details.token summary { cursor: pointer; color: var(--accent); }
+details.token[open] { display: grid; gap: 6px; }
+
+.rate { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.rate.low { color: var(--warn); font-weight: 600; }
+.status { margin: 8px 0; min-height: 1.5em; }
+.box { border-radius: 8px; padding: 12px 16px; margin: 12px 0; border: 1px solid var(--line); background: var(--card); }
+.box h2 { font-size: 1rem; margin: 0 0 6px; }
+.box p { margin: 6px 0 0; }
+.box.error { border-color: var(--fail); background: #ffebe9; }
+.box.note { border-color: #d4a72c; background: #fff8c5; }
+.box ul { margin: 4px 0 0; padding-left: 20px; }
+
+.actions { display: flex; gap: 8px; margin: 8px 0; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 12px 0; font-size: 0.9rem; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.verdict { font-size: 1.15rem; font-weight: 700; margin: 12px 0; }
+.verdict.fail { color: var(--fail); }
+.verdict.pass { color: var(--pass); }
+
+.category { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px 12px; margin: 12px 0; }
+.category h2 { font-size: 1rem; margin: 6px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.rule { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 4px 0; }
+.badge { font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; font-weight: 700; padding: 1px 6px; border-radius: 4px; color: #fff; min-width: 3.2em; text-align: center; }
+.badge.pass { background: var(--pass); }
+.badge.fail { background: var(--fail); }
+.badge.warn { background: var(--warn); }
+.badge.skip { background: var(--skip); }
+.rule-id { font-family: ui-monospace, Consolas, monospace; font-weight: 700; min-width: 3.5em; }
+.rule-title { flex: 1 1 300px; }
+.approx { font-size: 0.75rem; color: var(--warn); border: 1px solid #d4a72c; border-radius: 10px; padding: 0 6px; }
+pre { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 2px 0 8px; }
+pre.evidence { background: var(--bg); border-radius: 6px; padding: 6px 10px; margin-left: 4.2em; }
+details.more { margin-left: 4.2em; font-size: 0.85rem; }
+details.more pre.evidence { margin-left: 0; }
+.summary-lines { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
